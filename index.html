@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedood | Portfolio</title>
+
+  <style>
+  :root {
+    --primary-color: #ffffff;
+    --secondary-color: #000000;
+    --font-main: 'Poppins', sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-main);
+    color: var(--primary-color);
+    background-color: var(--secondary-color);
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ===== Animated Banner ===== */
+  .banner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+  }
+
+  .banner-box {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    font-weight: bold;
+    color: #000;
+    opacity: 0;
+    animation: slideText 9s infinite;
+  }
+
+  .banner-box:nth-child(1) {
+    background-color: #ffeb3b;
+    animation-delay: 0s;
+  }
+
+  .banner-box:nth-child(2) {
+    background-color: #f44336;
+    animation-delay: 3s;
+    animation-name: slideTextLeft;
+  }
+
+  .banner-box:nth-child(3) {
+    background-color: #ff9800;
+    animation-delay: 6s;
+  }
+
+  @keyframes slideText {
+    0% {opacity: 0; transform: translateX(100%);}
+    10% {opacity: 1; transform: translateX(0);}
+    30% {opacity: 1;}
+    40% {opacity: 0; transform: translateX(-100%);}
+    100% {opacity: 0; transform: translateX(-100%);}
+  }
+
+  @keyframes slideTextLeft {
+    0% {opacity: 0; transform: translateX(-100%);}
+    10% {opacity: 1; transform: translateX(0);}
+    30% {opacity: 1;}
+    40% {opacity: 0; transform: translateX(100%);}
+    100% {opacity: 0; transform: translateX(100%);}
+  }
+
+  header {
+    text-align: center;
+    padding: 40px 20px 20px;
+  }
+
+  header h1 {
+    font-size: 2.5em;
+  }
+
+  header p {
+    font-size: 1.2em;
+  }
+
+  section {
+    padding: 60px 20px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+  }
+
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== About ===== */
+  .about-section img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #fff;
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+  }
+
+  .about-section p {
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ===== Skills ===== */
+  .skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .skill {
+    background-color: #111;
+    color: var(--primary-color);
+    padding: 15px 25px;
+    border-radius: 10px;
+    border: 1px solid #fff;
+    transition: all 0.3s ease;
+  }
+
+  .skill:hover {
+    transform: scale(1.1);
+    background-color: #fff;
+    color: #000;
+  }
+
+  /* ===== Projects ===== */
+  .project {
+    background-color: #111;
+    margin: 20px auto;
+    padding: 20px;
+    max-width: 600px;
+    border-radius: 10px;
+    border: 1px solid #fff;
+  }
+
+  .project a {
+    color: #ff9800;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  /* ===== Services ===== */
+  #services ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  #services li {
+    margin: 10px 0;
+  }
+
+  /* ===== Testimonials ===== */
+  blockquote {
+    font-style: italic;
+    max-width: 600px;
+    margin: 20px auto;
+    color: #ccc;
+  }
+
+  /* ===== Social & Contact ===== */
+  #social a {
+    color: #ff9800;
+    margin: 0 10px;
+    text-decoration: none;
+  }
+
+  #social a:hover {
+    color: #fff;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #111;
+  }
+
+  /* ===== Scroll to Top ===== */
+  #topBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #ff9800;
+    color: #000;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: none;
+    transition: all 0.3s ease;
+  }
+
+  #topBtn:hover {
+    background-color: #fff;
+    color: #000;
+    transform: scale(1.1);
+  }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Banner -->
+  <div class="banner">
+    <div class="banner-box">Welcome</div>
+    <div class="banner-box">To</div>
+    <div class="banner-box">My Profile</div>
+  </div>
+
+  <header>
+    <h1>Hi, I'm <span style="color:#ff9800;">Vedood</span></h1>
+    <p>Front-End Developer | UI/UX Designer | Creative Thinker</p>
+  </header>
+
+  <section id="about" class="about-section">
+    <h2>About Me</h2>
+    <img src="https://i.pinimg.com/736x/38/4c/c3/384cc3b65dfba28aaf7af7c7e3a8c1b1.jpg" alt="Profile Picture" />
+    <p>
+      I'm <strong>Ahmed Vedood</strong>, a passionate web developer who loves building 
+      sleek, modern, and interactive websites. I enjoy mixing creativity with clean design 
+      to make each project stand out. My goal is to turn ideas into smooth digital experiences.
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills-container">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">React</div>
+      <div class="skill">Figma</div>
+      <div class="skill">UI/UX Design</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project">
+      <h3>Gaming Landing Page</h3>
+      <p>A vibrant page for a gaming brand with cool hover animations and gradients.</p>
+      <a href="https://example.com/gamepage">View Project</a>
+    </div>
+    <div class="project">
+      <h3>Personal Blog</h3>
+      <p>A minimal, clean blog website built with HTML, CSS, and JavaScript.</p>
+      <a href="https://example.com/blog">View Project</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <ul>
+      <li>🌐 Custom Website Design</li>
+      <li>⚡ Interactive Front-End Development</li>
+      <li>📱 Responsive Mobile Optimization</li>
+      <li>🎨 Logo and UI Design</li>
+    </ul>
+  </section>
+
+  <section id="testimonials">
+    <h2>Testimonials</h2>
+    <blockquote>
+      “Working with Vedood was an amazing experience. He built a perfect website that matched my brand.”
+    </blockquote>
+    <p>- <strong>Sarah Khaled</strong>, Startup Founder</p>
+
+    <blockquote>
+      “One of the best young developers I’ve met! Always creative, reliable, and passionate about his work.”
+    </blockquote>
+    <p>- <strong>Omar Al-Hassan</strong>, Designer</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <strong>vedood202@gmail.com</strong></p>
+    <p>Instagram: <a href="https://www.instagram.com/abdo97abde" target="_blank">@abdo97abde</a></p>
+  </section>
+
+  <section id="social">
+    <h2>Find Me Online</h2>
+    <p>
+      <a href="https://github.com/vedood">GitHub</a> |
+      <a href="https://www.instagram.com/abdo97abde">Instagram</a> |
+      <a href="https://www.linkedin.com/in/vedood">LinkedIn</a>
+    </p>
+  </section>
+<section class="Projects" id="projects">
+    <h2 class="title">Projects </h2>
+    <div class="content">
+        <div class="project-card">
+            <div class="project-image">
+                <img src="images/haskell.jpg" alt="">
+            </div>
+        </div>
+    </div>
+</section>
+  <footer>
+    <p>© 2025 Vedood Portfolio. All Rights Reserved.</p>
+  </footer>
+
+  <button id="topBtn">↑</button>
+
+  <script>
+  const topBtn = document.getElementById("topBtn");
+  window.onscroll = function() {
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+      topBtn.style.display = "block";
+    } else {
+      topBtn.style.display = "none";
+    }
+
+    document.querySelectorAll("section").forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if (top < window.innerHeight - 100) sec.classList.add("visible");
+    });
+  };
+  topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  </script>
+
+</body>
+</html>
